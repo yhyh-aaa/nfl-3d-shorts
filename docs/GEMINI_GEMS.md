@@ -1,5 +1,7 @@
 # GEMINI_GEMS.md — 웹 Gemini 전용 Gem 프롬프트 백업본
 
+> **구버전 Gem 시절 백업 문서 (현재는 Gemini 계정 스킬 2종 사용)**
+
 > **세팅 방법:** Google AI Pro 웹 화면에서 아래 2개의 Gem을 각각 생성하고,
 > 두 Gem 모두 **지식(파일 업로드)에 루트 폴더의 `CONTEXT.md`를 반드시 첨부**한다.
 

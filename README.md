@@ -1,7 +1,7 @@
 # NFL 3D POV Shorts — 프로젝트 마스터 플랜 & 협업 허브 (README)
 
 > **문서 용도:** 이 문서는 **총괄 PD(Human)**, **Gemini 에이전트(분석·QA)**, **Claude(기술 총괄·대본·개발)** 3자가 프로젝트를 이해하고 업무를 논의할 때 공통으로 참조하는 **최상위 마스터 플랜**입니다.  
-> 세부 기술 규격과 좌표계는 [`CONTEXT.md`](./CONTEXT.md), Claude 실행 지침은 [`CLAUDE.md`](./CLAUDE.md), Gemini 프롬프트는 [`docs/GEMINI_GEMS.md`](./docs/GEMINI_GEMS.md)를 참조합니다.
+> 세부 기술 규격과 좌표계는 [`CONTEXT.md`](./CONTEXT.md), Claude 실행 지침은 [`CLAUDE.md`](./CLAUDE.md), Gemini는 계정에 등록된 스킬 2종(`nfl-film-scout`, `shorts-qa-critic`)을 사용합니다.
 
 ---
 
@@ -43,7 +43,7 @@ nfl-3d/
 ├── CLAUDE.md                         # [Claude] 자동 로딩 총괄 운영 지침
 ├── .claudeignore                     # [Claude] 영상·Unity 캐시 등 대용량 파일 컨텍스트 차단
 ├── .claude/skills/                   # [Claude] 직무별 전문 스킬 (대본 / CV 파이프라인 / Unity 연출)
-├── docs/GEMINI_GEMS.md               # [Gemini] 웹 Gem 2종(NFL-Film-Scout, Shorts-QA-Critic) 프롬프트
+├── (Gemini 계정 스킬)                # [Gemini] nfl-film-scout, shorts-qa-critic (저장소 외부)
 ├── schemas/                          # [하네스] play_brief / tracking JSON 스키마 2종
 ├── harness/                          # [하네스] validate_brief.py / validate_tracking.py 자동 검증 스크립트
 └── episodes/<episode_id>/            # [작업실] 에피소드별 01~06 산출물 저장소
@@ -53,12 +53,13 @@ nfl-3d/
 
 ## 3. End-to-End 7단계 운영 워크플로우
 
-1. **[Gemini `NFL-Film-Scout`]** All-22 클립 + 미국 분석가 코멘트 입력 → `01_play_brief.json` 생성
+1. **[Gemini `nfl-film-scout`]** All-22 클립 + 미국 분석가 코멘트 입력 → `01_play_brief.json` 생성
+   - 스코어버그가 없어 확인할 수 없는 `matchup` 값은 `down_distance`/`yard_line` = `"Unknown"`, `quarter` = `1`, `clock` = `"00:00"`으로 채우고, 미확인 `verified_metrics`는 `null`로 둡니다.
 2. **[Human Gate 1 + 하네스]** `python harness/validate_brief.py` 검증 후 제작 승인 (1분)
 3. **[Python Tool + Human]** All-22에서 2D 좌표 추출 및 트렌치 수동 보정 → `python harness/validate_tracking.py` **PASS 확인** → `02_tracking.json` 확정
 4. **[Claude `us-nfl-copywriter` & `unity-3d-director`]** 브리프와 좌표를 읽어 `03_script_en.md`(영어 75~85단어 대본) + `04_camera_cue.json`(카메라·X-ray·Freeze 큐시트) 생성
 5. **[Unity]** `02_tracking.json` + `04_camera_cue.json` 로드 후 `1080x1920 60fps`로 `05_render.mp4` 렌더링
-6. **[Gemini `Shorts-QA-Critic`]** `05_render.mp4`를 직접 시청하고 5대 체크리스트 기준 `06_qa_report.md` 작성 *(REVISE 판정 시 4번으로 1회 피드백 루프)*
+6. **[Gemini `shorts-qa-critic`]** `05_render.mp4`를 직접 시청하고 5대 체크리스트 기준 `06_qa_report.md` 작성 *(REVISE 판정 시 4번으로 1회 피드백 루프)*
 7. **[Human Gate 2]** 후반 편집 툴에서 영어 TTS, 단어별 자막, 수치 HUD, 효과음(SFX) 합성 후 유튜브 쇼츠·인스타 릴스 배포
 
 ---
@@ -101,13 +102,13 @@ nfl-3d/
 ### MVP 단계에서 과감히 버릴 것 3가지
 1. **실사 같은 물리 충돌·태클 모션:** 1인칭 카메라 흔들림(Shake), 효과음, 컷 전환으로 타격감 대체
 2. **매 프레임 완전 자동 호모그래피:** 초기 2~3편은 4점 클릭 + 키프레임 보간으로 속도 우선 확보
-3. **정교한 얼굴·구단 로고 모델링:** 깔끔한 로우폴리 + 팀 컬러 + 등번호 조합 유지
+3. **정교한 얼굴·구단 로고 모델링:** 깔끔한 로우폴리 + 팀 컬러 + 등번호 조합 유지 (1주차 MVP는 캡슐로 대체)
 
 ---
 
 ## 6. 4주 MVP 구축 로드맵
 
-- **1주차 — 3D 무대 세팅 & JSON 재생기 (Unity):** 기성 로우폴리 미식축구장·캐릭터 + Mixamo 무료 모션 4종(달리기·백페달·패스·블로킹) 확보. 더미 JSON으로 22명 이동, 신장 스케일링, 공 포물선 궤적, 탑뷰↔QB 1인칭 카메라 전환 구현.
+- **1주차 — 3D 무대 세팅 & JSON 재생기 (Unity):** 기본 캡슐(팀 컬러+등번호), 스크립트 야드라인 평면, 구체 공으로 구성. Mixamo 모션은 캐릭터 모델 도입 시점으로 연기. 더미 JSON으로 22명 이동, 신장 스케일링, 공 포물선 궤적, 탑뷰↔QB 1인칭 카메라 전환 구현.
 - **2주차 — 초간단 반자동 좌표 추출기 & 첫 스냅 데이터화 (Python):** 첫 프레임 4점 클릭 호모그래피 + 핵심 5~6프레임 선수 위치 클릭 자동 보간 PySide6 경량 툴 제작. 3초 이내 패스 스냅 1개를 JSON으로 뽑아 Unity 재생 검증.
 - **3주차 — 최소 연출 추가 & 첫 MVP 쇼츠 업로드:** 패싱 윈도우 박스·OL X-ray 반투명 추가 → Unity Recorder로 `1080x1920 60fps` 출력 → 무료 TTS·자막·HUD·SFX 합성 후 미국 채널 첫 업로드 & 48시간 이탈률·완시율 검증.
 - **4주차 — 병목 자동화 & 주간 루틴 정착:** 오픈 필드 자동 추적(YOLO + ByteTrack) 연결, `nfl_data_py` 극단값 필터 스크립트 추가, 1호 영상 피드백 반영해 주 1~2편 생산 루틴 정착.
@@ -137,6 +138,6 @@ nfl-3d/
 
 ## 8. 로컬 초기 세팅 체크리스트 (Quick Start)
 - [ ] Google Drive의 `nfl-3d/` 폴더를 로컬 PC에 내려받고 터미널에서 `git init` 실행
-- [ ] 웹 Gemini(Google AI Pro)에서 `docs/GEMINI_GEMS.md`를 복사해 Gem 2종(`NFL-Film-Scout`, `Shorts-QA-Critic`) 생성
-- [ ] 생성한 두 Gem의 **지식(파일 첨부)** 칸에 `CONTEXT.md`와 본 `README.md` 업로드
+- [x] Gemini 계정에 스킬 2종(`nfl-film-scout`, `shorts-qa-critic`) 세팅
+- [ ] 두 스킬이 `CONTEXT.md`와 본 `README.md`를 참조하는지 확인
 - [ ] `episodes/test_01/` 폴더를 만들어 Gemini 브리프 → `validate_brief.py` → Claude 영어 대본 생성 드라이 런 테스트 완료

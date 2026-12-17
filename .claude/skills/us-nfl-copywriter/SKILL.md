@@ -15,7 +15,7 @@ description: 01_play_brief.json을 바탕으로 미국 NFL 유튜브 쇼츠·인
   - 좋은 예: *"You have 1.5 seconds. Where are you throwing this?"*
   - 나쁜 예: *"Today we are going to look at an amazing play from Week 9."*
 - **문체:** 미국 스포츠 쇼츠 특유의 짧고 리드미컬한 구어체. 번역투, 과도한 수식어, 교과서식 설명 금지.
-- **사실 검증:** 대본에 들어가는 모든 수치(릴리스 타임, 압박 거리, 패스 거리, 다운/거리)는 반드시 `01_play_brief.json`에 있는 값만 사용한다. 없는 수치를 지어내지 않는다.
+- **사실 검증:** 대본에 들어가는 모든 수치(릴리스 타임, 압박 거리, 패스 거리, 다운/거리)는 반드시 `01_play_brief.json`에 있는 값만 사용한다. 없는 수치를 지어내지 않는다. 단, 미확인 표시값(`"Unknown"`, `clock: "00:00"`과 그때의 `quarter: 1`)은 대본·HUD에 쓰지 않는다.
 
 ## 2. 30초 구조 템플릿
 1. **[00:00 - 00:03] Hook:** 1인칭 POV 또는 분할 화면으로 즉시 시선 고정.

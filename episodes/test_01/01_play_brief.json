@@ -1,0 +1,42 @@
+{
+  "episode_id": "2026_wk13_kc_lar_q1",
+  "matchup": {
+    "offense_abbr": "KC",
+    "defense_abbr": "LAR",
+    "quarter": 1,
+    "clock": "00:00",
+    "down_distance": "Unknown",
+    "yard_line": "50"
+  },
+  "play_type": "pass",
+  "scheme_summary": {
+    "offense_personnel": "11 Personnel",
+    "offense_concept": "Double Post / Over (RB Flat)",
+    "defense_shell": "Single-High / Nickel Blitz",
+    "tactical_key": "RB가 플랫 수비수를 외곽으로 끌어내고, 마홈스가 좌측 니켈 블리츠 압박을 피해 포켓 뒤로 드리프트하며 라인배커와 세이프티 사이 좁은 2선 중앙 윈도우로 오버 라우트를 공략함"
+  },
+  "pov_hook_angle": {
+    "recommended_format": "Impossible Pass / Bullet Cam",
+    "primary_pov_player": {
+      "position": "QB",
+      "jersey": 15,
+      "name": "Patrick Mahomes",
+      "height_m": 1.88
+    },
+    "secondary_pov_player": null,
+    "visual_drama_point": "좌측 니켈 블리츠 압박을 느끼고 포켓 뒤로 미끄러지는 순간, 라인배커와 세이프티 사이의 좁은 2선 틈으로 패스를 꽂아 넣는 1인칭 시야"
+  },
+  "key_timestamps_sec": {
+    "snap": 0.0,
+    "fake_or_dropback": 1.0,
+    "pressure_or_read_key": 2.0,
+    "release_or_cutback": 2.5,
+    "catch_or_end": 4.0
+  },
+  "verified_metrics": {
+    "time_to_throw_sec": null,
+    "pressure_distance_yd": null,
+    "air_yards": null,
+    "separation_yd": null
+  }
+}

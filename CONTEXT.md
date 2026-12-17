@@ -41,12 +41,12 @@ AI 간 축 혼동을 방지하기 위해 모든 좌표 데이터는 아래 규�
 
 | 파일명 | 생성 주체 | 역할 |
 | :--- | :--- | :--- |
-| `01_play_brief.json` | Gemini (`NFL-Film-Scout`) | 스냅 메타데이터, 전술 핵심, 주요 타임스탬프, 1인칭 POV 포인트 |
+| `01_play_brief.json` | Gemini (`nfl-film-scout`) | 스냅 메타데이터, 전술 핵심, 주요 타임스탬프, 1인칭 POV 포인트 |
 | `02_tracking.json` | Python 툴 (+ 수동 보정) | 프레임별 22명 선수 `(x, y)` 좌표 및 공 `(x, y, z)` 궤적 |
 | `03_script_en.md` | Claude (`us-nfl-copywriter`) | 30초 영어 대본, 훅(Hook), Freeze 타이밍, HUD 수치, SFX 큐 |
 | `04_camera_cue.json` | Claude (`unity-3d-director`) | Unity Cinemachine 카메라 전환, 슬로우모션, X-ray 반투명 큐 |
 | `05_render.mp4` | Unity Recorder | 1080x1920 60fps 3D 렌더링 결과물 |
-| `06_qa_report.md` | Gemini (`Shorts-QA-Critic`) | 렌더링 영상 시청 후 시각적 가독성·연출 수정 지시서 |
+| `06_qa_report.md` | Gemini (`shorts-qa-critic`) | 렌더링 영상 시청 후 시각적 가독성·연출 수정 지시서 |
 
 ## 5. 저작권 및 시각적 안전 수칙
 - 실제 경기 중계 영상, All-22 원본 클립, NFL 공식 로고, 구단 엠블럼은 최종 렌더링에 절대 포함하지 않는다.

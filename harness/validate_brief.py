@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 harness/validate_brief.py
-Gemini(NFL-Film-Scout)가 생성한 01_play_brief.json의 필수 항목과 형식을 검사하는 스크립트.
+Gemini(nfl-film-scout)가 생성한 01_play_brief.json의 필수 항목과 형식을 검사하는 스크립트.
 
 사용법:
     python harness/validate_brief.py episodes/<episode_id>/01_play_brief.json
