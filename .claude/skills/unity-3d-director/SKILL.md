@@ -10,7 +10,7 @@ description: Unity C# JSON 재생기, 1인칭(POV) 카메라 연출, Cinemachine
 ## 1. 좌표 및 단위 변환 (CONTEXT.md 준수)
 - `02_tracking.json`의 야드(yd) 좌표를 로드 시 즉시 미터(m)로 변환한다(`YARD_TO_METER = 0.9144f`).
 - **축 매핑:**
-  - `Vector3 pos = new Vector3(y_yd * 0.9144f, z_yd * 0.9144f, x_yd * 0.9144f);`
+  - `Vector3 pos = new Vector3((53.3f - y_yd) * 0.9144f, z_yd * 0.9144f, x_yd * 0.9144f);`
 - **선수 신장 및 1인칭 눈높이:**
   - 캐릭터 프리팹의 Y축 스케일을 `height_m / baseModelHeight`로 조정한다.
   - 1인칭(POV) 카메라 로컬 높이는 `eye_height_m = height_m * 0.92f`로 설정하되, 전술 가독성이 필요하면 `camera_mode: "over_shoulder"`로 전환할 수 있게 구현한다.

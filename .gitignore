@@ -18,6 +18,7 @@ unity_project/[Uu]serSettings/
 unity_project/[Mm]emoryCaptures/
 *.csproj
 *.sln
+*.slnx
 *.user
 *.pidb
 
