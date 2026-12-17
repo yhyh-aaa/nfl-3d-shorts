@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nfl-3d-shorts.local/schemas/tracking.schema.json",
+  "title": "NFL 3D Shorts 2D/3D Tracking Data (02_tracking.json)",
+  "description": "Python CV/보정 툴 -> Unity 3D 재생기 데이터 계약 스키마 (단위: Yard, 좌->우 공격 정규화)",
+  "type": "object",
+  "required": [
+    "episode_id",
+    "fps",
+    "play_type",
+    "teams",
+    "roster",
+    "events",
+    "frames"
+  ],
+  "properties": {
+    "episode_id": {
+      "type": "string"
+    },
+    "fps": {
+      "type": "number",
+      "minimum": 10,
+      "maximum": 120
+    },
+    "play_type": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "run",
+        "special_teams"
+      ]
+    },
+    "teams": {
+      "type": "object",
+      "required": [
+        "offense",
+        "defense"
+      ],
+      "properties": {
+        "offense": {
+          "type": "object",
+          "required": [
+            "abbr",
+            "primary_color_hex"
+          ],
+          "properties": {
+            "abbr": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 3
+            },
+            "primary_color_hex": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            }
+          }
+        },
+        "defense": {
+          "type": "object",
+          "required": [
+            "abbr",
+            "primary_color_hex"
+          ],
+          "properties": {
+            "abbr": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 3
+            },
+            "primary_color_hex": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            }
+          }
+        }
+      }
+    },
+    "roster": {
+      "type": "array",
+      "minItems": 22,
+      "maxItems": 22,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "team",
+          "position",
+          "jersey",
+          "height_m"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "team": {
+            "type": "string",
+            "enum": [
+              "OFF",
+              "DEF"
+            ]
+          },
+          "position": {
+            "type": "string"
+          },
+          "jersey": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 99
+          },
+          "name": {
+            "type": "string"
+          },
+          "height_m": {
+            "type": "number",
+            "minimum": 1.5,
+            "maximum": 2.25
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "object",
+      "required": [
+        "snap_frame",
+        "end_frame"
+      ],
+      "properties": {
+        "snap_frame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "release_frame": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "catch_frame": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "end_frame": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "frame",
+          "time_sec",
+          "ball",
+          "players"
+        ],
+        "properties": {
+          "frame": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "time_sec": {
+            "type": "number",
+            "minimum": 0
+          },
+          "ball": {
+            "type": "object",
+            "required": [
+              "x",
+              "y",
+              "z"
+            ],
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 120.0
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 53.3
+              },
+              "z": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 35.0
+              },
+              "carrier_id": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "players": {
+            "type": "array",
+            "minItems": 22,
+            "maxItems": 22,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "x",
+                "y"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 120.0
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 53.3
+                },
+                "vx": {
+                  "type": "number"
+                },
+                "vy": {
+                  "type": "number"
+                },
+                "heading_deg": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+# 대용량 영상 및 오디오 (Google Drive로 별도 백업)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.m4a
+
+# Unity 자동 생성 캐시 및 빌드
+unity_project/[Ll]ibrary/
+unity_project/[Tt]emp/
+unity_project/[Oo]bj/
+unity_project/[Bb]uild/
+unity_project/[Bb]uilds/
+unity_project/[Ll]ogs/
+unity_project/[Uu]serSettings/
+unity_project/[Mm]emoryCaptures/
+*.csproj
+*.sln
+*.user
+*.pidb
+
+# Python 가상환경 및 딥러닝 가중치
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.onnx
+*.weights
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
